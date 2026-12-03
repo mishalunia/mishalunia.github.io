@@ -9,15 +9,20 @@
   --font-display: "Instrument Serif", Georgia, serif;
   --font-small: "EB Garamond", Georgia, "Times New Roman", serif;
   color-scheme: light;
+  /* thin, crisp text rendering, the same as awaisahmed.com */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dark mode: lights off, warm near-black paper with cream ink */
+/* Dark mode: lights off, black with white text */
 :root[data-theme="dark"] {
-  --bg: #1c1b18;
-  --text: #cfcabd;
-  --ink: #f1ece0;
-  --muted: #8e897d;
-  --rule: rgba(241, 236, 224, 0.14);
+  --bg: #000000;
+  --text: #ffffff;
+  --ink: #ffffff;
+  --muted: #9a9a9a;
+  --rule: rgba(255, 255, 255, 0.16);
   --hover: #e0895a;
   color-scheme: dark;
 }
@@ -65,7 +70,7 @@ h1 {
 }
 
 main.page p + p {
-  margin-top: 14px;
+  margin-top: 1.05em;
 }
 
 .label {
@@ -100,7 +105,7 @@ main.page p + p {
 main.page p {
   font-family: var(--font-small);
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.62;
 }
 
 main.page p.label {
