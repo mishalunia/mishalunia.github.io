@@ -1,10 +1,8 @@
-// Two small p5.js pottery sketches for the home page.
-// Each draws into its own <div> (#shelf, #trim). Uses p5 in instance mode.
+// A small p5.js shelf of pots for the home page, drawn into <div id="shelf">.
+// Uses p5 in instance mode.
 
 const W = 220, H = 180;
-const C = {
-  bg: "#fffff8", ink: "#1a1a1a", wheel: "#d9d4c7", wheelEdge: "#bdb6a6",
-};
+const C = { bg: "#fffff8" };
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function sketch(id, fn) {
@@ -32,12 +30,6 @@ function potShape(p, o, cx, fy) {
   for (let i = 0; i <= n; i++) p.vertex(cx - rad(o, i / n), fy - (i / n) * o.h);
   for (let i = n; i >= 0; i--) p.vertex(cx + rad(o, i / n), fy - (i / n) * o.h);
   p.endShape(p.CLOSE);
-}
-function wheel(p, cx, fy, a) {
-  p.noStroke();
-  p.fill(C.wheelEdge); p.ellipse(cx, fy + 6, 150, 30);
-  p.fill(C.wheel); p.ellipse(cx, fy + 2, 150, 28);
-  p.fill(C.wheelEdge); p.ellipse(cx + 62 * Math.cos(a), fy + 2 + 11 * Math.sin(a), 5, 3);
 }
 
 // Shelf of pots: hover a pot and it wobbles, click for a new shelf.
@@ -93,43 +85,3 @@ function clickIcon(p, x, y, alpha) {
   p.pop();
 }
 
-// Trimming curls: an upside-down pot on the wheel being trimmed.
-sketch("trim", (p) => {
-  let rot = 0, curls = [];
-  p.draw = () => {
-    p.background(C.bg);
-    rot += 0.07;
-    const cx = W / 2, fy = H - 38;
-    wheel(p, cx, fy, rot);
-    // upside-down pot: a dome with a foot ring on top
-    const R = 46, Hd = 52;
-    p.noStroke(); p.fill("#b98a6a");
-    p.arc(cx, fy, R * 2, Hd * 2, Math.PI, Math.PI * 2, p.CHORD);
-    p.stroke("#9a6e50"); p.strokeWeight(1); p.noFill();
-    for (let k = 1; k < 5; k++) {
-      const yy = fy - (k / 5) * Hd, rr = R * Math.sqrt(1 - (k / 5) ** 2);
-      p.arc(cx, yy, rr * 2, rr * 0.3, 0, Math.PI);
-    }
-    p.noStroke(); p.fill("#a87a5a"); p.rect(cx - 18, fy - Hd - 6, 36, 8, 2);
-    // trimming tool touching the right side
-    const tx = cx + R * 0.82, ty = fy - Hd * 0.55;
-    p.stroke(C.ink); p.strokeWeight(1.6); p.line(tx + 4, ty - 2, tx + 34, ty - 26);
-    p.noFill(); p.strokeWeight(1.2); p.arc(tx + 2, ty, 8, 8, -Math.PI * 0.2, Math.PI * 1.1);
-    p.noStroke(); p.fill("#d8c9b0"); p.rect(tx + 30, ty - 34, 8, 14, 2);
-    // curls
-    if (p.frameCount % 5 === 0) curls.push({ x: tx, y: ty, vx: p.random(0.4, 1.6), vy: p.random(-1.6, -0.4), a: 0, s: p.random(3, 6), life: 1 });
-    p.noFill(); p.stroke("#b98a6a"); p.strokeWeight(1.6);
-    curls.forEach((c) => {
-      c.x += c.vx; c.y += c.vy; c.vy += 0.06; c.a += 0.2;
-      if (c.y > fy) { c.y = fy; c.vx *= 0.8; c.vy = 0; c.life -= 0.02; }
-      p.stroke(185, 138, 106, 255 * c.life);
-      p.beginShape();
-      for (let k = 0; k < 10; k++) {
-        const aa = c.a + k * 0.6, rr = c.s * (k / 10);
-        p.vertex(c.x + rr * Math.cos(aa), c.y + rr * Math.sin(aa));
-      }
-      p.endShape();
-    });
-    curls = curls.filter((c) => c.life > 0 && c.x < W + 10);
-  };
-});

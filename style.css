@@ -35,44 +35,10 @@ a:hover {
   color: var(--hover);
 }
 
-/* Top bar on inner pages */
-.top {
-  max-width: 600px;
-  margin: 0 auto 72px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-family: var(--font-small);
-  font-weight: 400;
-  font-size: 16px;
-  color: var(--muted);
-}
-
-.top .name {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 22px;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.top nav {
-  margin-left: auto; /* keep the menu on the right */
-}
-
-.top nav a {
-  margin-left: 18px;
-  text-decoration: none;
-}
-
-.top nav a[aria-current="page"] {
-  text-decoration: underline;
-}
-
 /* Page body */
 main.page {
   max-width: 600px;
-  margin: 72px auto 0; /* space at the top, now that there's no menu */
+  margin: 72px auto 0;
 }
 
 h1 {
@@ -117,7 +83,6 @@ main.page p + p {
   margin: 4px 0 6px;
 }
 
-
 /* Inner page body text in EB Garamond */
 main.page p {
   font-family: var(--font-small);
@@ -150,21 +115,12 @@ main.page h2.section {
   display: block;
 }
 
-.pot figcaption {
-  margin-top: 2px;
-  text-align: center;
-}
-
 /* Home page: the pots sit at the bottom of the window (or below the text if it's longer) */
 body.home {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   padding-bottom: 16px;
-}
-
-body.home .top {
-  width: 100%;
 }
 
 body.home main.page {
@@ -205,10 +161,6 @@ body.home .pot {
   aspect-ratio: 3 / 4;
   object-fit: cover;
   display: block;
-}
-
-.photos--end {
-  margin-top: 40px;
 }
 
 main.page p.more {
