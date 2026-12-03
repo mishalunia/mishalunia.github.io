@@ -233,3 +233,32 @@ main.page p.home-link a {
 main.page p.home-link a:hover {
   text-decoration: underline;
 }
+
+/* Phones */
+@media (max-width: 600px) {
+  body {
+    padding: 16px 20px 48px;
+  }
+
+  main.page {
+    margin-top: 32px; /* less empty space above the text */
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+  }
+
+  .ideas h2 {
+    font-size: 20px;
+  }
+
+  .ideas li.book img {
+    width: 44px;
+  }
+
+  /* two photos per row instead of four */
+  .photos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
