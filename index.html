@@ -9,6 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=EB+Garamond&display=swap" />
+  <script>
+    // Light or dark: a saved choice wins, otherwise follow the device. Runs before the page draws so it never flashes.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body class="home">
@@ -18,8 +27,9 @@
     <p>Away from work, I <a href="/mishaceramics/">make art</a>, try to stay active, <a href="/writing">read</a> and <a href="/ideas">think</a>.</p>
     <p>Reach me at mishikalunia [at] gmail.com</p>
 
-    <figure class="pot" aria-label="A shelf of small pots. Hover to wobble them, click for new ones.">
+    <figure class="pot" aria-label="A shelf of small pots and a lamp. Hover to wobble the pots, click for new ones, click the lamp to switch the lights.">
       <div id="shelf"></div>
+      <button type="button" class="lamp-switch" id="lamp-switch">Switch to dark mode</button>
     </figure>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>

@@ -8,6 +8,18 @@
   --font-body: "Zen Kaku Gothic New", "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-small: "EB Garamond", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+
+/* Dark mode: lights off, warm near-black paper with cream ink */
+:root[data-theme="dark"] {
+  --bg: #1c1b18;
+  --text: #cfcabd;
+  --ink: #f1ece0;
+  --muted: #8e897d;
+  --rule: rgba(241, 236, 224, 0.14);
+  --hover: #e0895a;
+  color-scheme: dark;
 }
 
 * {
@@ -23,6 +35,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   padding: 24px 16px 64px;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 a {
@@ -113,6 +126,31 @@ main.page h2.section {
 
 .pot canvas {
   display: block;
+}
+
+/* Keyboard way to the lamp: hidden until it has focus */
+.lamp-switch {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lamp-switch:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  display: block;
+  margin: 4px 0 0 auto;
+  font: 15px var(--font-small);
+  color: var(--muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* Home page: the pots sit at the bottom of the window (or below the text if it's longer) */

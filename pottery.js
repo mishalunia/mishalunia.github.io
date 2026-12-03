@@ -1,8 +1,7 @@
 // A small p5.js shelf of pots for the home page, drawn into <div id="shelf">.
-// Uses p5 in instance mode.
+// The lamp at the end is the light/dark switch. Uses p5 in instance mode.
 
 const W = 220, H = 180;
-const C = { bg: "#fffff8" };
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function sketch(id, fn) {
@@ -32,27 +31,56 @@ function potShape(p, o, cx, fy) {
   p.endShape(p.CLOSE);
 }
 
-// Shelf of pots: hover a pot and it wobbles, click for a new shelf.
+// Light and dark mode. The choice is saved; the <head> of each page applies it.
+const isDark = () => document.documentElement.dataset.theme === "dark";
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("theme", t); } catch (e) {}
+  const b = document.getElementById("lamp-switch");
+  if (b) b.textContent = t === "dark" ? "Switch to light mode" : "Switch to dark mode";
+}
+const toggleTheme = () => setTheme(isDark() ? "light" : "dark");
+
+// Shelf of pots: hover a pot and it wobbles, click for a new shelf, click the lamp for the lights.
 sketch("shelf", (p) => {
   const glazes = ["#9fb8a0", "#5a3422", "#3f5c8a", "#b9b08e", "#9c3b2e", "#e3c9a8", "#2f4a44", "#c9825b"];
+  const shelfY = 118;
+  const lampX = 186;
+  const lampBase = { base: 6, belly: 10, neck: 4, lip: 5, h: 22 };
   let pots = [];
   const fresh = () => {
-    pots = [0, 1, 2, 3, 4].map(() => ({
+    pots = [0, 1, 2, 3].map(() => ({
       base: p.random(5, 9), belly: p.random(9, 15), neck: p.random(4, 8), lip: p.random(5, 10),
       h: p.random(26, 52), glaze: p.random(glazes), wob: 0, hit: false,
     }));
   };
+  const overLamp = () => Math.abs(p.mouseX - lampX) < 16 && p.mouseY > shelfY - 52 && p.mouseY < shelfY && inside(p);
   let hint = 1; // the little click icon fades out once someone has played with the pots
   let used = false;
-  p.setup = fresh;
-  p.mousePressed = () => { if (inside(p)) { fresh(); used = true; } };
+  let lampWob = 0;
+  p.setup = () => {
+    fresh();
+    setTheme(isDark() ? "dark" : "light"); // label the keyboard button
+    const b = document.getElementById("lamp-switch");
+    if (b) b.addEventListener("click", toggleTheme);
+  };
+  p.mousePressed = () => {
+    if (!inside(p)) return;
+    used = true;
+    if (overLamp()) { toggleTheme(); lampWob = 1; } else fresh();
+  };
+  const glow = (color, blur) => {
+    p.drawingContext.shadowColor = color;
+    p.drawingContext.shadowBlur = blur;
+  };
   p.draw = () => {
-    p.background(C.bg);
-    const shelfY = 118;
+    p.clear(); // the page colour shows through, so it fades along with the page
+    const dark = isDark();
     p.noStroke();
-    p.fill("#a98a68"); p.rect(14, shelfY, W - 28, 7, 1);
-    p.fill("#8c6f52"); p.rect(14, shelfY + 7, W - 28, 3);
-    p.fill("#8c6f52"); p.rect(30, shelfY + 10, 4, 12); p.rect(W - 34, shelfY + 10, 4, 12);
+    p.fill(dark ? "#7a6650" : "#a98a68"); p.rect(14, shelfY, W - 28, 7, 1);
+    p.fill(dark ? "#5f4f3e" : "#8c6f52"); p.rect(14, shelfY + 7, W - 28, 3);
+    p.rect(30, shelfY + 10, 4, 12); p.rect(W - 34, shelfY + 10, 4, 12);
+
     pots.forEach((o, i) => {
       const cx = 34 + i * 38;
       const over = Math.abs(p.mouseX - cx) < 16 && p.mouseY > shelfY - o.h && p.mouseY < shelfY && inside(p);
@@ -66,6 +94,26 @@ sketch("shelf", (p) => {
       p.fill(0, 0, 0, 60); p.ellipse(0, -o.h, o.lip * 1.6, o.lip * 0.35);
       p.pop();
     });
+
+    // The lamp: a small clay base, a stem and a shade that glows while the lights are on
+    lampWob *= 0.92;
+    p.push(); p.translate(lampX, shelfY); p.rotate(0.15 * lampWob * Math.sin(p.frameCount * 0.5));
+    p.fill("#c9825b"); potShape(p, lampBase, 0, 0);
+    p.fill(dark ? "#6a6359" : "#7d6a55"); p.rect(-0.75, -lampBase.h - 8, 1.5, 9);
+    const shade = () => p.quad(-7, -lampBase.h - 22, 7, -lampBase.h - 22, 13, -lampBase.h - 8, -13, -lampBase.h - 8);
+    if (dark) {
+      p.fill("#5c574f"); shade();
+    } else {
+      // a soft pool of light on the shelf under the shade
+      p.fill(255, 205, 100, 70); p.ellipse(0, 0, 46, 8);
+      // the shade, drawn a few times with a wide blur so it really glows
+      glow("rgba(255, 196, 70, 1)", 30 * p.pixelDensity());
+      p.fill("#ffe28a");
+      shade(); shade(); shade();
+      glow("transparent", 0);
+    }
+    p.pop();
+
     if (used) hint = Math.max(0, hint - 0.03);
     if (hint > 0) clickIcon(p, 205, 52, hint);
     p.cursor(inside(p) ? p.HAND : p.ARROW);
