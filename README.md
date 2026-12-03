@@ -10,4 +10,4 @@ Personal site, served by GitHub Pages from this repo (custom domain in `CNAME`).
 
 The art site lives in its own repo and is served at [/mishaceramics/](https://mishalunia.com/mishaceramics/).
 
-Placeholders still to replace in `writing.html`: the Substack link and the Goodreads link (both marked `FILLER`).
+Placeholder still to replace in `writing.html`: the Goodreads link (marked `FILLER`).
