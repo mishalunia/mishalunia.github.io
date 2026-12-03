@@ -1,7 +1,7 @@
 // A small p5.js shelf of pots for the home page, drawn into <div id="shelf">.
 // The lamp at the end is the light/dark switch. Uses p5 in instance mode.
 
-const W = 220, H = 180;
+const W = 220, H = 100; // just tall enough for the tallest pot and the shelf legs
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function sketch(id, fn) {
@@ -44,7 +44,7 @@ const toggleTheme = () => setTheme(isDark() ? "light" : "dark");
 // Shelf of pots: hover a pot and it wobbles, click for a new shelf, click the lamp for the lights.
 sketch("shelf", (p) => {
   const glazes = ["#9fb8a0", "#5a3422", "#3f5c8a", "#b9b08e", "#9c3b2e", "#e3c9a8", "#2f4a44", "#c9825b"];
-  const shelfY = 118;
+  const shelfY = 73;
   const lampX = 186;
   const lampBase = { base: 6, belly: 10, neck: 4, lip: 5, h: 22 };
   let pots = [];
@@ -115,7 +115,7 @@ sketch("shelf", (p) => {
     p.pop();
 
     if (used) hint = Math.max(0, hint - 0.03);
-    if (hint > 0) clickIcon(p, 205, 52, hint);
+    if (hint > 0) clickIcon(p, 205, 12, hint);
     p.cursor(inside(p) ? p.HAND : p.ARROW);
   };
 });

@@ -161,6 +161,7 @@ main.page h2.section {
 /* Home page: the pots sit at the bottom of the window (or below the text if it's longer) */
 body.home {
   min-height: 100vh;
+  min-height: 100svh; /* the screen you can actually see on a phone, without its toolbars */
   display: flex;
   flex-direction: column;
   padding-bottom: 16px;
@@ -242,6 +243,15 @@ main.page p.home-link a:hover {
 
   main.page {
     margin-top: 32px; /* less empty space above the text */
+  }
+
+  /* home page: keep the shelf on the first screen, right at the bottom */
+  body.home {
+    padding-bottom: 8px;
+  }
+
+  body.home .pot {
+    padding-top: 4px;
   }
 
   h1 {
