@@ -46,11 +46,15 @@ body {
 a {
   color: inherit;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); /* faint, so a sentence with links still reads smoothly */
   text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 a:hover {
   color: var(--hover);
+  text-decoration-color: currentColor;
 }
 
 /* Page body */
