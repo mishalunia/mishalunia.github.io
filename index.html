@@ -4,77 +4,25 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Misha Lunia</title>
-  <meta name="description" content="Misha Lunia — coming soon." />
+  <meta name="description" content="Misha Lunia: drawn to deep tech, physics (astro), mathematics and engineering." />
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@300&display=swap" />
-  <style>
-    :root {
-      --bg: #fffff8;
-      --text: #444;
-      --logo: #0e0e0e;
-      --muted: #6a6a6a;
-      --hover: #b5522a;
-      --font-body: "Zen Kaku Gothic New", "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
-      --font-display: "Instrument Serif", Georgia, serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html,
-    body {
-      height: 100%;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px 16px;
-    }
-
-    .soon {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 34px;
-      line-height: 1.2;
-      color: #1a1a1a;
-      margin-bottom: 28px;
-    }
-
-    .art {
-      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-      font-weight: 300;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .art a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .art a:hover {
-      color: var(--hover);
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=EB+Garamond&display=swap" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
-<body>
-  <main>
-    <p class="soon">coming soon</p>
-    <p class="art">find my art @ <a href="/mishaceramics/">/mishaceramics</a></p>
+<body class="home">
+  <main class="page">
+    <p>I'm Misha Lunia. I trained in EECS at IISER Bhopal (BS, 2019–2023). I'm currently drawn to deep tech, problems at the edge of physics (astro), mathematics and engineering.</p>
+    <p>In pursuit of finding my passion, I have worked on Dalit Feminism @ IISER-B, Comp. Social Sci @ IIT-R, Software @ Orange DT, Public Health stuff @ Ashoka Univ., Design and Operations @ <a href="https://www.instagram.com/abitscience/" target="_blank" rel="noopener">Abit Science</a> and a short stint in Marketing.</p>
+    <p>Away from work, I make <a href="/mishaceramics/">art (ceramics)</a>, <a href="/writing">read</a> and <a href="/ideas">think</a>.</p>
+    <p>Reach me at mishikalunia [at] gmail.com</p>
+
+    <figure class="pot" aria-label="A shelf of small pots. Hover to wobble them, click for new ones.">
+      <div id="shelf"></div>
+    </figure>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  <script src="/pottery.js"></script>
 </body>
 </html>

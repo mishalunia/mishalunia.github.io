@@ -1,0 +1,227 @@
+:root {
+  --bg: #fffff8;
+  --text: #444;
+  --ink: #1a1a1a;
+  --muted: #6a6a6a;
+  --rule: rgba(68, 68, 68, 0.15);
+  --hover: #b5522a;
+  --font-body: "Zen Kaku Gothic New", "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-small: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 24px 16px 64px;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--hover);
+}
+
+/* Top bar on inner pages */
+.top {
+  max-width: 600px;
+  margin: 0 auto 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-small);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.top .name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.top nav {
+  margin-left: auto; /* keep the menu on the right */
+}
+
+.top nav a {
+  margin-left: 18px;
+  text-decoration: none;
+}
+
+.top nav a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+/* Page body */
+main.page {
+  max-width: 600px;
+  margin: 72px auto 0; /* space at the top, now that there's no menu */
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+main.page p + p {
+  margin-top: 14px;
+}
+
+.label {
+  font-family: var(--font-small);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+
+/* Ideas list */
+.ideas {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.ideas li {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ideas h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 4px 0 6px;
+}
+
+
+/* Inner page body text in EB Garamond */
+main.page p {
+  font-family: var(--font-small);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+main.page p.label {
+  font-size: 15px;
+}
+
+/* Section headings within a page (e.g. Writing / Reading) */
+main.page h2.section {
+  font-family: var(--font-small);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--muted);
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  margin: 40px 0 10px;
+}
+
+/* Little p5.js pot on the home page */
+.pot {
+  margin: 24px 0 0 auto; /* sits on the right */
+  width: 220px;
+}
+
+.pot canvas {
+  display: block;
+}
+
+.pot figcaption {
+  margin-top: 2px;
+  text-align: center;
+}
+
+/* Home page: the pots sit at the bottom of the window (or below the text if it's longer) */
+body.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 16px;
+}
+
+body.home .top {
+  width: 100%;
+}
+
+body.home main.page {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+body.home .pot {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+/* Book entries with a small cover */
+.ideas li.book {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.ideas li.book img {
+  width: 52px;
+  height: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* A row of photos */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.photos img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.photos--end {
+  margin-top: 40px;
+}
+
+main.page p.more {
+  margin-top: 14px;
+  text-align: right;
+}
+
+.goodreads {
+  display: inline-block;
+  line-height: 0;
+  transition: transform 0.15s ease;
+}
+
+.goodreads:hover {
+  transform: translateY(-1px);
+}
