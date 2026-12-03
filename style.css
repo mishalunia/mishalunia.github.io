@@ -225,3 +225,16 @@ main.page p.more {
 .goodreads:hover {
   transform: translateY(-1px);
 }
+
+/* "← home" link at the top of inner pages */
+main.page p.home-link {
+  margin-bottom: 20px;
+}
+
+main.page p.home-link a {
+  text-decoration: none;
+}
+
+main.page p.home-link a:hover {
+  text-decoration: underline;
+}
