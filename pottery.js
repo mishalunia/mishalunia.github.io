@@ -61,6 +61,10 @@ sketch("shelf", (p) => {
         return pts;
       }),
     }));
+    // Keep every shelf looking about as tall as the last: the three standing pots (the first slot is the bowl)
+    // still differ from each other, but their heights are shifted so they always average 45.
+    const tall = pots.slice(1), avg = tall.reduce((sum, o) => sum + o.h, 0) / tall.length;
+    tall.forEach((o) => { o.h = Math.max(33, Math.min(58, o.h + 45 - avg)); });
   };
   const overLamp = () => Math.abs(p.mouseX - lampX) < 16 && p.mouseY > shelfY - 52 && p.mouseY < shelfY && inside(p);
   let lampWob = 0;
