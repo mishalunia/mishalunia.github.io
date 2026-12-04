@@ -282,6 +282,28 @@ main.page p.home-link a:hover {
   display: block;
 }
 
+.note-card {
+  padding-right: 30px; /* room for the × */
+}
+
+.note-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 20px/24px var(--font-small);
+  cursor: pointer;
+}
+
+.note-close:hover {
+  color: var(--hover);
+}
+
 /* Phones */
 @media (max-width: 600px) {
   body {

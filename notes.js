@@ -1,5 +1,5 @@
 // "Read more" notes on the home page. A click (or a tap on a phone) opens a note;
-// it closes when you click it again, click elsewhere or press Escape.
+// it closes with its ×, by clicking the phrase again, clicking elsewhere or pressing Escape.
 (function () {
   const notes = document.querySelectorAll(".note");
 
@@ -21,6 +21,19 @@
 
   notes.forEach((note) => {
     const term = note.querySelector(".note-term");
+
+    // a small × in the corner of each card
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "note-close";
+    x.setAttribute("aria-label", "Close note");
+    x.innerHTML = "&times;";
+    x.addEventListener("click", (e) => {
+      e.stopPropagation();
+      close(note);
+      term.focus();
+    });
+    note.querySelector(".note-card").prepend(x);
     term.addEventListener("click", (e) => {
       e.stopPropagation();
       const open = !note.classList.contains("open");
