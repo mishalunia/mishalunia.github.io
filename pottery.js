@@ -1,7 +1,7 @@
 // A small p5.js shelf of pots for the home page, drawn into <div id="shelf">.
 // The lamp at the end is the light/dark switch. Uses p5 in instance mode.
 
-const W = 220, H = 100; // just tall enough for the tallest pot and the shelf legs
+const W = 220, H = 100; // just tall enough for the tallest pot and the table legs
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function sketch(id, fn) {
@@ -47,11 +47,12 @@ sketch("shelf", (p) => {
   const shelfY = 73;
   const lampX = 186;
   const lampBase = { base: 6, belly: 10, neck: 4, lip: 5, h: 22 };
+  let lampSpecks = []; // faint grit in the terracotta, picked once so it doesn't flicker
   let pots = [];
   const fresh = () => {
     pots = [0, 1, 2, 3].map(() => ({
       base: p.random(5, 9), belly: p.random(9, 15), neck: p.random(4, 8), lip: p.random(5, 10),
-      h: p.random(26, 52), glaze: p.random(glazes), wob: 0, hit: false,
+      h: p.random(33, 58), glaze: p.random(glazes), wob: 0, hit: false,
       // fine crackle in the glaze: a few short zigzag lines, as (height, side) points
       cracks: Array.from({ length: 7 }, () => {
         let t = p.random(0.1, 0.85), u = p.random(-0.85, 0.4);
@@ -105,15 +106,16 @@ sketch("shelf", (p) => {
     p.pop();
   };
 
-  // Fireflies for when the lamp is off: they drift around the shelf and blink.
+  // Fireflies for when the lamp is off: they drift around the lamp and blink.
   let night = isDark() ? 1 : 0; // eases between 0 (lit) and 1 (dark)
   const flies = [0, 1, 2, 3, 4, 5].map(() => ({ seed: p.random(1000), blink: p.random(0.02, 0.05), off: p.random(p.TWO_PI) }));
   const drawFlies = () => {
     if (night < 0.02) return;
     const t = p.frameCount * (still ? 0 : 0.004);
     flies.forEach((f) => {
-      const x = 10 + p.noise(f.seed, t) * (W - 20);
-      const y = 6 + p.noise(f.seed + 50, t) * (shelfY - 4);
+      // they stay close around the lamp shade (kept inside the picture on the right)
+      const x = Math.min(W - 4, lampX + (p.noise(f.seed, t) - 0.5) * 70);
+      const y = lampY + (p.noise(f.seed + 50, t) - 0.5) * 55;
       const b = Math.pow(Math.max(0, Math.sin(p.frameCount * (still ? 0 : f.blink) + f.off)), 3);
       p.fill(210, 235, 110, 60 * night * b); p.circle(x, y, 10); // soft halo
       glow(`rgba(220, 240, 120, ${b * night})`, 14 * p.pixelDensity());
@@ -131,6 +133,7 @@ sketch("shelf", (p) => {
   const tug = () => { pullV = 3.5; swingV += 0.04; lampWob = 0.4; toggleTheme(); };
 
   p.setup = () => {
+    lampSpecks = Array.from({ length: 14 }, () => ({ t: p.random(0.04, 0.96), u: p.random(-0.88, 0.88), s: p.random(0.5, 1.1), light: p.random() < 0.35 }));
     fresh();
     placeMoths();
     setTheme(isDark() ? "dark" : "light"); // label the keyboard button
@@ -162,28 +165,42 @@ sketch("shelf", (p) => {
     p.clear(); // the page colour shows through, so it fades along with the page
     const dark = isDark();
     p.noStroke();
-    // The table: red lacquer top and apron on tapered legs. The right leg is short,
-    // so it stands on a crooked pile of two old leather books.
+    // The table: red lacquer, a thicker top, an apron and tapered wooden legs to the floor
     const top = dark ? "#7a3d2e" : "#5e2c20", lip = dark ? "#9a5440" : "#7e3f2e", under = dark ? "#5e2e22" : "#47201a";
     p.fill(top); p.rect(10, shelfY, W - 20, 5, 1.5);
     p.fill(lip); p.rect(10, shelfY, W - 20, 1.2, 1.5);
     p.fill(under); p.rect(18, shelfY + 5, W - 36, 4);
     p.quad(21, shelfY + 5, 28, shelfY + 5, 26.5, H, 23, H);
-    let bookTop = H;
-    [[25, "#5a2a1e", 0, 0.03], [22, "#2f4a34", -2, -0.07]].forEach(([w, col, dx, a]) => {
-      leatherBook(p, dark, W - 24.75 + dx, bookTop, w, 5, col, a);
-      bookTop -= 5;
-    });
-    p.fill(under); p.quad(W - 28, shelfY + 5, W - 21, shelfY + 5, W - 23, bookTop + 0.5, W - 26.5, bookTop + 0.5);
+    p.quad(W - 28, shelfY + 5, W - 21, shelfY + 5, W - 23, H, W - 26.5, H);
 
     pots.forEach((o, i) => {
       const cx = 34 + i * 38;
-      const over = Math.abs(p.mouseX - cx) < 16 && p.mouseY > shelfY - o.h && p.mouseY < shelfY && inside(p);
+      // the first one is a celadon bowl sitting on two books
+      let foot = shelfY, size = 1;
+      if (i === 0) {
+        const cream = dark ? "#d9cfba" : "#efe6d2";
+        [[38, 7, "#c8bba3", 0], [33, 6, "#4b3a2e", 1.5]].forEach(([w, h, col, dx]) => { // linen and walnut cloth
+          artBook(p, cream, cx + dx, foot, w, h, col); foot -= h;
+        });
+      }
+      const tall = i === 0 ? 17 : o.h;
+      const over = Math.abs(p.mouseX - cx) < 16 && p.mouseY > foot - tall && p.mouseY < shelfY && inside(p);
       if (over && !o.hit) o.wob = 1;
       o.hit = over;
       o.wob *= 0.95;
       const a = 0.25 * o.wob * Math.sin(p.frameCount * 0.4);
-      p.push(); p.translate(cx, shelfY); p.rotate(a);
+      p.push(); p.translate(cx, foot); p.rotate(a);
+      if (i === 0) { // the bowl: a wide, shallow curve on a little foot ring, with crackle and a dark inside rim
+        p.fill(o.glaze); p.rect(-5, -2.5, 10, 2.5, 0.5);
+        p.arc(0, -17, 30, 30, 0, p.PI);
+        p.noFill(); p.stroke(40, 62, 56, 95); p.strokeWeight(0.6);
+        p.line(-11, -12, -6, -7); p.line(-6, -7, -1, -9); p.line(4, -14, 8, -9);
+        p.noStroke();
+        p.fill(255, 255, 255, 60); p.rect(6, -14, 2, 7, 1);
+        p.fill(0, 0, 0, 45); p.ellipse(0, -17, 30, 4);
+        p.pop();
+        return;
+      }
       p.fill(o.glaze); potShape(p, o, 0, 0);
       p.noFill(); p.stroke(40, 62, 56, 95); p.strokeWeight(0.6);
       o.cracks.forEach((c) => { p.beginShape(); c.forEach(([t, u]) => p.vertex(u * rad(o, t), -t * o.h)); p.endShape(); });
@@ -196,7 +213,20 @@ sketch("shelf", (p) => {
     // The lamp: a small clay base, a stem and a shade that glows while the lights are on
     lampWob *= 0.92;
     p.push(); p.translate(lampX, shelfY); p.rotate(0.15 * lampWob * Math.sin(p.frameCount * 0.5));
-    p.fill("#c9825b"); potShape(p, lampBase, 0, 0);
+    // terracotta with a little grit: plain clay colour, a soft shadow toward the foot and a few faint flecks
+    p.fill("#b8653f"); potShape(p, lampBase, 0, 0);
+    const band = (t0, t1) => {
+      p.beginShape();
+      for (let i = 0; i <= 8; i++) { const t = t0 + ((t1 - t0) * i) / 8; p.vertex(-rad(lampBase, t), -t * lampBase.h); }
+      for (let i = 8; i >= 0; i--) { const t = t0 + ((t1 - t0) * i) / 8; p.vertex(rad(lampBase, t), -t * lampBase.h); }
+      p.endShape(p.CLOSE);
+    };
+    for (let k = 0; k < 6; k++) { p.fill(110, 45, 22, 30 * (1 - k / 6)); band(k * 0.08, k * 0.08 + 0.1); }
+    lampSpecks.forEach((k) => {
+      p.fill(k.light ? "rgba(240, 200, 160, 0.35)" : "rgba(80, 35, 18, 0.3)");
+      p.circle(k.u * rad(lampBase, k.t), -k.t * lampBase.h, k.s);
+    });
+    p.fill(150, 70, 40); p.ellipse(0, -lampBase.h, lampBase.lip * 2, lampBase.lip * 0.5); // rim
     p.fill(dark ? "#6a6359" : "#7d6a55"); p.rect(-0.75, -lampBase.h - 8, 1.5, 9);
     const shade = () => p.quad(-7, -lampBase.h - 22, 7, -lampBase.h - 22, 13, -lampBase.h - 8, -13, -lampBase.h - 8);
     if (dark) {
@@ -241,12 +271,11 @@ sketch("shelf", (p) => {
   };
 });
 
-// An old leather book lying flat: cover, cream page edges, gold bands on the spine and a gold title
-function leatherBook(p, dark, cx, bottom, w, h, col, angle) {
-  p.push(); p.translate(cx, bottom - h / 2); p.rotate(angle);
-  p.fill(col); p.rect(-w / 2, -h / 2, w, h, 0.6);
-  p.fill(dark ? "#d9cfba" : "#efe6d2"); p.rect(w / 2 - 2.2, -h / 2 + 0.6, 1.6, h - 1.2);
-  p.fill("#c9a227");
-  p.rect(-w / 2 + 2, -h / 2, 0.6, h); p.rect(-w / 2 + 3.4, -h / 2, 0.6, h); p.rect(-w / 2 + 6, -0.5, 6, 1);
-  p.pop();
+// A plain cloth book lying flat: the cover, the cream page block set just inside it, and a soft shadow underneath.
+function artBook(p, cream, cx, bottom, w, h, col) {
+  const x0 = cx - w / 2, top = bottom - h;
+  p.fill(0, 0, 0, 30); p.rect(x0 + 1, bottom - 0.5, w - 1, 0.7);
+  p.fill(col); p.rect(x0, top, w, h, 1.2, 0.6, 0.6, 1.2);
+  p.fill(cream); p.rect(x0 + 2.5, top + 1, w - 3.5, h - 2, 0.3);
+  p.fill(0, 0, 0, 22); p.rect(x0 + 2.5, top + h / 2 - 0.2, w - 3.5, 0.4); // one faint page line
 }
