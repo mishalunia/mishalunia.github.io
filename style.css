@@ -91,6 +91,14 @@ main.page p + p {
   border-top: 1px solid var(--rule);
 }
 
+main.page p + .ideas {
+  margin-top: 28px;
+}
+
+main.page .ideas p.label + p {
+  margin-top: 2px; /* keep an idea's number close to its text */
+}
+
 .ideas li {
   padding: 20px 0;
   border-bottom: 1px solid var(--rule);
