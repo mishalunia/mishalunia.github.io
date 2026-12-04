@@ -91,14 +91,6 @@ main.page p + p {
   border-top: 1px solid var(--rule);
 }
 
-main.page p + .ideas {
-  margin-top: 28px;
-}
-
-main.page .ideas p.label + p {
-  margin-top: 2px; /* keep an idea's number close to its text */
-}
-
 .ideas li {
   padding: 20px 0;
   border-bottom: 1px solid var(--rule);
@@ -245,6 +237,34 @@ main.page p.home-link a {
 
 main.page p.home-link a:hover {
   text-decoration: underline;
+}
+
+/* Thoughts page: a big italic number beside each thought, no lines */
+.idea-list {
+  list-style: none;
+  counter-reset: idea;
+  margin-top: 40px;
+}
+
+.idea-list li {
+  counter-increment: idea;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  column-gap: 12px;
+  align-items: baseline;
+}
+
+.idea-list li + li {
+  margin-top: 28px;
+}
+
+.idea-list li::before {
+  content: counter(idea);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--hover);
 }
 
 /* "Read more" notes: a dotted phrase that opens a small card when clicked or tapped */
