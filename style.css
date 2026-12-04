@@ -195,6 +195,17 @@ body.home main.page {
   flex-direction: column;
 }
 
+/* Home page text set as neat blocks: both edges straight, words hyphenated so the spacing stays even */
+body.home main.page > p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+body.home .note-card {
+  text-align: left; /* the pop-up notes stay ragged, they're too narrow to justify nicely */
+}
+
 body.home .pot {
   margin-top: auto;
   padding-top: 24px;
