@@ -239,6 +239,49 @@ main.page p.home-link a:hover {
   text-decoration: underline;
 }
 
+/* "Read more" notes: a dotted phrase that opens a small card when clicked or tapped */
+.note {
+  position: relative;
+}
+
+.note-term {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+}
+
+.note-term:hover,
+.note.open .note-term {
+  color: var(--hover);
+}
+
+.note-card {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  top: 1.7em;
+  left: 0;
+  width: min(280px, calc(100vw - 40px));
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.note.open .note-card {
+  display: block;
+}
+
 /* Phones */
 @media (max-width: 600px) {
   body {
