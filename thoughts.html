@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thoughts · Misha Lunia</title>
+  <meta name="description" content="Thoughts Misha Lunia is turning over." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=EB+Garamond:ital@0;1&display=swap" />
+  <script>
+    // Light or dark: a saved choice wins, otherwise follow the device. Runs before the page draws so it never flashes.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="page">
+    <p class="label home-link"><a href="/">&larr; home</a></p>
+    <h1>Thoughts</h1>
+    <p>Things I think about in my spare time.</p>
+
+    <!-- One <li> per thought. The big numbers count up on their own. -->
+    <ol class="idea-list">
+      <li>
+        <p>Role of social media in political polarisation.</p>
+      </li>
+      <li>
+        <p>Instrumentalisation of everything.</p>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>
