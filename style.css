@@ -311,16 +311,84 @@ main.page p.home-link a:hover {
   text-decoration: underline dotted;
   text-decoration-color: var(--muted);
   text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .fold-toggle:hover {
   color: var(--hover);
+  text-decoration-color: var(--hover);
 }
 
+/* the paragraph grows and shrinks smoothly while it folds */
+main.page p.folding {
+  transition: height 0.5s cubic-bezier(0.33, 0.9, 0.3, 1);
+}
+
+/* opening: each word comes into focus a moment after the last */
+.fold-long .fw {
+  display: inline;
+  opacity: 0;
+  filter: blur(5px);
+  transition: opacity 0.45s ease, filter 0.45s ease;
+  transition-delay: calc(var(--i) * 22ms);
+}
+
+.fold-long.in .fw {
+  opacity: 1;
+  filter: none;
+}
+
+/* closing: everything fades together, no stagger */
+.fold-long:not(.in) .fw {
+  transition-duration: 0.2s;
+  transition-delay: 0s;
+}
+
+/* "a few things" fades back in after closing */
+.fold-short {
+  transition: opacity 0.4s ease;
+}
+
+.fold-short.back {
+  opacity: 0;
+  transition: none;
+}
+
+/* "less": small italic serif with an arrow that lifts on hover */
 .fold-less {
-  font-family: var(--font-small);
+  font-family: var(--font-display);
+  font-style: italic;
   font-size: 15px;
   color: var(--muted);
+  text-decoration: none;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
+.fold-less::after {
+  content: "\2191";
+  display: inline-block;
+  margin-left: 3px;
+  font-family: var(--font-small);
+  font-style: normal;
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
+.fold-less:hover {
+  color: var(--hover);
+}
+
+.fold-less:hover::after {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-long .fw,
+  .fold-short,
+  main.page p.folding {
+    transition: none;
+  }
 }
 
 .note-term {

@@ -55,17 +55,78 @@
 })();
 
 // The work paragraph starts folded: "a few things" opens the full list, "less" folds it again.
+// Opening, the paragraph grows smoothly and the words come into focus one after another; closing runs it backwards.
 (function () {
   const long = document.getElementById("work-list");
   if (!long) return;
   const short = document.querySelector(".fold-short");
+  const para = long.closest("p");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Give every word (and every note phrase or link, kept whole) its own place in the stagger.
+  let i = 0;
+  [...long.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) return frag.append(part);
+        const w = document.createElement("span");
+        w.className = "fw";
+        w.style.setProperty("--i", i++);
+        w.textContent = part;
+        frag.append(w);
+      });
+      n.replaceWith(frag);
+    } else {
+      n.classList.add("fw");
+      n.style.setProperty("--i", i++);
+    }
+  });
+
+  let busy = false;
+  // Animate the paragraph's height from what it is now to what it becomes after swap().
+  function grow(swap, done) {
+    const from = para.offsetHeight;
+    swap();
+    const to = para.offsetHeight;
+    para.style.height = from + "px";
+    para.style.overflow = "hidden";
+    para.offsetHeight; // start from the old height
+    para.classList.add("folding");
+    para.style.height = to + "px";
+    setTimeout(() => {
+      para.classList.remove("folding");
+      para.style.height = para.style.overflow = "";
+      done && done();
+    }, 520);
+  }
+
+  function open() {
+    if (still) { short.hidden = true; long.hidden = false; long.classList.add("in"); return long.querySelector(".fold-less").focus(); }
+    busy = true;
+    grow(() => { short.hidden = true; long.hidden = false; }, () => { busy = false; });
+    requestAnimationFrame(() => long.classList.add("in"));
+    long.querySelector(".fold-less").focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (still) { long.classList.remove("in"); long.hidden = true; short.hidden = false; return short.querySelector(".fold-toggle").focus(); }
+    busy = true;
+    long.classList.remove("in"); // the words fade out together, quickly
+    setTimeout(() => {
+      short.classList.add("back");
+      grow(() => { long.hidden = true; short.hidden = false; }, () => { busy = false; });
+      requestAnimationFrame(() => requestAnimationFrame(() => short.classList.remove("back")));
+      short.querySelector(".fold-toggle").focus({ preventScroll: true });
+    }, 220);
+  }
+
   document.querySelectorAll(".fold-toggle").forEach((b) => {
     b.addEventListener("click", (e) => {
       e.stopPropagation();
-      const opening = long.hidden;
-      long.hidden = !opening;
-      short.hidden = opening;
-      (opening ? long.querySelector(".fold-less") : short.querySelector(".fold-toggle")).focus();
+      if (busy) return;
+      long.hidden ? open() : close();
     });
   });
 })();
