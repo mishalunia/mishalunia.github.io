@@ -53,3 +53,19 @@
     if (e.key === "Escape") notes.forEach(close);
   });
 })();
+
+// The work paragraph starts folded: "a few things" opens the full list, "less" folds it again.
+(function () {
+  const long = document.getElementById("work-list");
+  if (!long) return;
+  const short = document.querySelector(".fold-short");
+  document.querySelectorAll(".fold-toggle").forEach((b) => {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const opening = long.hidden;
+      long.hidden = !opening;
+      short.hidden = opening;
+      (opening ? long.querySelector(".fold-less") : short.querySelector(".fold-toggle")).focus();
+    });
+  });
+})();

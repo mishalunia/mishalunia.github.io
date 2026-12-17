@@ -300,6 +300,29 @@ main.page p.home-link a:hover {
   position: relative;
 }
 
+/* The folded work paragraph on the home page, styled like the note phrases */
+.fold-toggle {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+}
+
+.fold-toggle:hover {
+  color: var(--hover);
+}
+
+.fold-less {
+  font-family: var(--font-small);
+  font-size: 15px;
+  color: var(--muted);
+}
+
 .note-term {
   font: inherit;
   color: inherit;
