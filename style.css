@@ -497,3 +497,18 @@ main.page p.folding {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* A page that isn't ready yet: just "coming soon", in the middle of the screen */
+.coming-soon {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 34px;
+  color: var(--muted);
+  pointer-events: none;
+}
