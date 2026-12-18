@@ -271,6 +271,9 @@ main.page p.home-link a:hover {
 h1 + .page-intro {
   margin-top: -18px;
   color: var(--muted);
+  font-family: var(--font-small);
+  font-style: italic;
+  font-size: 18px;
 }
 
 /* Thoughts page: a big italic number beside each thought, no lines */
