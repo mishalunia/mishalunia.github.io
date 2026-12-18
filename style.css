@@ -273,7 +273,7 @@ main.page h1 + p.page-intro {
   color: var(--muted);
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 20px;
+  font-size: 16px;
 }
 
 /* Thoughts page: a big italic number beside each thought, no lines */
