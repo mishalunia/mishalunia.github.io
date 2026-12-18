@@ -267,6 +267,12 @@ main.page p.home-link a:hover {
   text-decoration: underline;
 }
 
+/* A short line right under a page title sits close to it, like a subtitle */
+h1 + .page-intro {
+  margin-top: -18px;
+  color: var(--muted);
+}
+
 /* Thoughts page: a big italic number beside each thought, no lines */
 .idea-list {
   list-style: none;
