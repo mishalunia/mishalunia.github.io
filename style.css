@@ -271,7 +271,7 @@ main.page p.home-link a:hover {
 main.page h1 + p.page-intro {
   margin-top: -18px;
   color: var(--muted);
-  font-family: var(--font-display);
+  font-family: var(--font-small);
   font-style: italic;
   font-size: 16px;
 }
